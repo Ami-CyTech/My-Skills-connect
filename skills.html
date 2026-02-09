@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Skills | Skill-Connect</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bs-body-bg: #020617;
+            --bs-body-color: #f8fafc;
+            --primary-emerald: #10b981;
+            --card-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            padding-top: 100px;
+        }
+
+        /* Navbar Background */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Search Header */
+        .search-container {
+            background: linear-gradient(to bottom, #0f172a, #020617);
+            padding: 60px 0;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .search-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            width: 100%;
+            outline: none;
+        }
+
+        /* Category Pills */
+        .category-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding: 20px 0;
+            scrollbar-width: none;
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-pill {
+            white-space: nowrap;
+            padding: 8px 20px;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .cat-pill:hover,
+        .cat-pill.active {
+            background: var(--primary-emerald);
+            color: white;
+            border-color: var(--primary-emerald);
+        }
+
+        /* Skill Cards */
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .mentor-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(4px);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .price-tag {
+            color: var(--primary-emerald);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .distance-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .btn-book {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary-emerald);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            width: 100%;
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-book:hover {
+            background: var(--primary-emerald);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <i class="fa-solid fa-link text-success me-2"></i>My Skills-Connect
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="skills.html">Explore Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Header -->
+    <header class="search-container">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-4">Discover Local Talent</h2>
+            <div class="search-box mb-4">
+                <i class="fa-solid fa-magnifying-glass ms-3 text-secondary"></i>
+                <input type="text" placeholder="Search for skills (e.g. Tailoring, Coding, Mechanics)...">
+                <button class="btn btn-success rounded-3 px-4 me-1">Search</button>
+            </div>
+
+            <div class="category-scroll mt-2">
+                <a href="#" class="cat-pill active">All Skills</a>
+                <a href="#" class="cat-pill">Technology</a>
+                <a href="#" class="cat-pill">Fashion Design</a>
+                <a href="#" class="cat-pill">Automobile</a>
+                <a href="#" class="cat-pill">Culinary Arts</a>
+                <a href="#" class="cat-pill">Carpentry</a>
+                <a href="#" class="cat-pill">Photography</a>
+                <a href="#" class="cat-pill">Graphic Design</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Skills Grid -->
+    <main class="container pb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold mb-0">Recommended Near You</h4>
+            <div class="dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
+                    data-bs-toggle="dropdown">
+                    Sort by: Distance
+                </button>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                    <li><a class="dropdown-item" href="#">Price: Low to High</a></li>
+                    <li><a class="dropdown-item" href="#">Rating</a></li>
+                    <li><a class="dropdown-item" href="#">Distance</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Skill 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-card position-relative">
+                    <span class="mentor-badge"><i class="fa-solid fa-star text-warning me-1"></i> 4.9 (120)</span>
+                    <img src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&q=80&w=800"
+                        class="card-img-top" alt="Fashion Design">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="fw-bold mb-0">Bespoke Tailoring</h5>
+                            <span class="distance-label"><i class="fa-solid fa-location-dot me-1"></i> 1.2km</span>
+                        </div>
+                        <p class="text-secondary small mb-3">Master the art of traditional and modern African attire
+                            with Mama Chioma.</p>
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="price-tag">₦15,000<small class="text-secondary fw-normal">/mo</small></span>
+                            <span class="badge bg-dark border border-secondary">Fashion</span>
+                        </div>
+                        <button class="btn btn-book">View Mentorship</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-card position-relative">
+                    <span class="mentor-badge"><i class="fa-solid fa-star text-warning me-1"></i> 5.0 (45)</span>
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800"
+                        class="card-img-top" alt="Web Dev">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="fw-bold mb-0">Frontend Development</h5>
+                            <span class="distance-label"><i class="fa-solid fa-location-dot me-1"></i> 0.8km</span>
+                        </div>
+                        <p class="text-secondary small mb-3">Learn React and Tailwind CSS in a physical workspace with
+                            24/7 power.</p>
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="price-tag">₦25,000<small class="text-secondary fw-normal">/mo</small></span>
+                            <span class="badge bg-dark border border-secondary">Tech</span>
+                        </div>
+                        <button class="btn btn-book">View Mentorship</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-card position-relative">
+                    <span class="mentor-badge"><i class="fa-solid fa-star text-warning me-1"></i> 4.7 (89)</span>
+                    <img src="https://images.unsplash.com/photo-1486006396193-471068589dcb?auto=format&fit=crop&q=80&w=800"
+                        class="card-img-top" alt="Mechanic">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="fw-bold mb-0">Auto Diagnostics</h5>
+                            <span class="distance-label"><i class="fa-solid fa-location-dot me-1"></i> 2.5km</span>
+                        </div>
+                        <p class="text-secondary small mb-3">Learn modern vehicle computer diagnostics and repairs from
+                            seasoned pros.</p>
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="price-tag">₦10,000<small class="text-secondary fw-normal">/mo</small></span>
+                            <span class="badge bg-dark border border-secondary">Engineering</span>
+                        </div>
+                        <button class="btn btn-book">View Mentorship</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-card position-relative">
+                    <span class="mentor-badge"><i class="fa-solid fa-star text-warning me-1"></i> 4.8 (32)</span>
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=800"
+                        class="card-img-top" alt="Culinary">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="fw-bold mb-0">Pastry & Baking</h5>
+                            <span class="distance-label"><i class="fa-solid fa-location-dot me-1"></i> 3.1km</span>
+                        </div>
+                        <p class="text-secondary small mb-3">Learn cake decoration and bread making for commercial
+                            success.</p>
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="price-tag">₦20,000<small class="text-secondary fw-normal">/mo</small></span>
+                            <span class="badge bg-dark border border-secondary">Culinary</span>
+                        </div>
+                        <button class="btn btn-book">View Mentorship</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-card position-relative">
+                    <span class="mentor-badge"><i class="fa-solid fa-star text-warning me-1"></i> 4.6 (56)</span>
+                    <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&q=80&w=800"
+                        class="card-img-top" alt="Photography">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="fw-bold mb-0">Digital Photography</h5>
+                            <span class="distance-label"><i class="fa-solid fa-location-dot me-1"></i> 0.5km</span>
+                        </div>
+                        <p class="text-secondary small mb-3">Basics of lighting, composition, and professional editing
+                            using Adobe Suite.</p>
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="price-tag">₦18,000<small class="text-secondary fw-normal">/mo</small></span>
+                            <span class="badge bg-dark border border-secondary">Arts</span>
+                        </div>
+                        <button class="btn btn-book">View Mentorship</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill 6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-card position-relative">
+                    <span class="mentor-badge"><i class="fa-solid fa-star text-warning me-1"></i> 4.9 (21)</span>
+                    <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&q=80&w=800"
+                        class="card-img-top" alt="Furniture">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="fw-bold mb-0">Modern Woodwork</h5>
+                            <span class="distance-label"><i class="fa-solid fa-location-dot me-1"></i> 1.9km</span>
+                        </div>
+                        <p class="text-secondary small mb-3">Design and build contemporary furniture pieces from
+                            high-quality local wood.</p>
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="price-tag">₦12,000<small class="text-secondary fw-normal">/mo</small></span>
+                            <span class="badge bg-dark border border-secondary">Carpentry</span>
+                        </div>
+                        <button class="btn btn-book">View Mentorship</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled"><a class="page-link bg-transparent border-secondary"
+                        href="#">Previous</a></li>
+                <li class="page-item active"><a class="page-link bg-success border-success" href="#">1</a></li>
+                <li class="page-item"><a class="page-link bg-transparent border-secondary text-white" href="#">2</a>
+                </li>
+                <li class="page-item"><a class="page-link bg-transparent border-secondary text-white" href="#">3</a>
+                </li>
+                <li class="page-item"><a class="page-link bg-transparent border-secondary text-white" href="#">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 border-top border-secondary mt-5">
+        <div class="container text-center">
+            <p class="text-secondary small mb-0">&copy; 2026 My Skill-Connect. Connecting local experts with local
+                learners.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

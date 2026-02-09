@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Skill-Connect</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bs-body-bg: #020617;
+            --bs-body-color: #f8fafc;
+            --primary-emerald: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            padding-top: 80px;
+            background-color: var(--bs-body-bg);
+            color: var(--bs-body-color);
+        }
+
+        .navbar {
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-section {
+            padding: 80px 0;
+            background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.05), transparent);
+        }
+
+        .value-card {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            height: 100%;
+            transition: border-color 0.3s ease;
+        }
+
+        .value-card:hover {
+            border-color: var(--primary-emerald);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary-emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .mission-box {
+            border-left: 4px solid var(--primary-emerald);
+            padding-left: 30px;
+            margin: 40px 0;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 24px;
+            padding: 60px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-emerald);
+            display: block;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-link.active {
+            color: var(--primary-emerald) !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <i class="fa-solid fa-link text-success me-2"></i>  My Skills-Connect
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="skills.html">Explore Skills</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h6 class="text-success fw-bold text-uppercase mb-3">Our Story</h6>
+                    <h1 class="display-4 fw-bold mb-4">Empowering Communities Through Skill Exchange</h1>
+                    <p class="lead text-secondary">Skill-Connect was born from a simple observation: talent is
+                        everywhere, but opportunity and accessibility are not always equal.</p>
+                    <div class="mission-box">
+                        <h4 class="fw-bold text-white">Our Mission</h4>
+                        <p class="text-secondary mb-0">To bridge the gap between local experts and eager learners,
+                            fostering a culture of craftsmanship, vocational growth, and economic independence right in
+                            your neighborhood.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <div class="p-4 bg-dark rounded-4 border border-secondary border-opacity-25 text-center">
+                                <span class="stat-number">500+</span>
+                                <span class="stat-label">Mentors</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-4 bg-dark rounded-4 border border-secondary border-opacity-25 text-center">
+                                <span class="stat-number">2k+</span>
+                                <span class="stat-label">Learners</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-4 bg-dark rounded-4 border border-secondary border-opacity-25 text-center">
+                                <span class="stat-number">50+</span>
+                                <span class="stat-label">Skill Types</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-4 bg-dark rounded-4 border border-secondary border-opacity-25 text-center">
+                                <span class="stat-number">15+</span>
+                                <span class="stat-label">Cities</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-white">Our Core Values</h2>
+                <p class="text-secondary">What drives every connection on our platform.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <div class="icon-box"><i class="fa-solid fa-location-crosshairs"></i></div>
+                        <h5 class="fw-bold text-white">Hyper-Local</h5>
+                        <p class="text-secondary">We believe the best teacher might be just two streets away. We
+                            prioritize local proximity to reduce commute times and costs.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <div class="icon-box"><i class="fa-solid fa-handshake"></i></div>
+                        <h5 class="fw-bold text-white">Practical Mastery</h5>
+                        <p class="text-secondary">Theory is good, but practice is better. Our mentors provide hands-on
+                            experience in real-world workshops and studios.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h5 class="fw-bold text-white">Verified Trust</h5>
+                        <p class="text-secondary">Safety first. We verify our mentors and encourage community reviews to
+                            ensure a secure and productive learning environment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5">
+        <div class="container">
+            <div class="cta-box">
+                <h2 class="fw-bold mb-3 text-white">Are You an Expert in Your Craft?</h2>
+                <p class="text-secondary mb-4 mx-auto" style="max-width: 600px;">Join our growing network of mentors.
+                    Share your knowledge, empower the next generation, and earn while doing what you love.</p>
+                <div class="d-flex justify-content-center flex-wrap gap-3">
+                    <a href="mentor.html" class="btn btn-success btn-lg px-5 py-3 rounded-3 fw-bold">Become
+                        a Mentor</a>
+                    <a href="skills.html" class="btn btn-outline-light btn-lg px-5 py-3 rounded-3">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 border-top border-secondary mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a class="navbar-brand fw-bold d-flex align-items-center mb-3 text-white" href="index.html">
+                        <i class="fa-solid fa-link text-success me-2"></i> My Skill-Connect
+                    </a>
+                    <p class="text-secondary small">Empowering neighborhoods through vocational expertise and accessible
+                        learning across Nigeria.</p>
+                </div>
+                <div class="col-md-2 ms-auto">
+                    <h6 class="fw-bold mb-3 text-white">Platform</h6>
+                    <ul class="list-unstyled small text-secondary">
+                        <li class="mb-2"><a href="skills.html"
+                                class="text-decoration-none text-secondary hover-emerald">Find Skills</a></li>
+                        <li class="mb-2"><a href="mentor.html"
+                                class="text-decoration-none text-secondary hover-emerald">For Mentors</a></li>
+                        <li class="mb-2"><a href="skills.html"
+                                class="text-decoration-none text-secondary hover-emerald">Start Learning</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3 text-white">Company</h6>
+                    <ul class="list-unstyled small text-secondary">
+                        <li class="mb-2"><a href="about.html"
+                                class="text-decoration-none text-secondary hover-emerald">About Us</a></li>
+                        <li class="mb-2"><a href="#"
+                                class="text-decoration-none text-secondary hover-emerald">Contact</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-secondary hover-emerald">Privacy
+                                Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-4 mt-4 border-top border-secondary text-center">
+                <p class="text-secondary small mb-0">&copy; 2026 My Skills-Connect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .hover-emerald:hover {
+            color: var(--primary-emerald) !important;
+        }
+    </style>
+</body>
+
+</html>

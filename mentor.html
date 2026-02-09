@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Master Artisan | Skill-Connect</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bs-body-bg: #020617;
+            --bs-body-color: #f8fafc;
+            --primary-emerald: #10b981;
+            --secondary-blue: #3b82f6;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --input-bg: rgba(15, 23, 42, 0.8);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bs-body-bg);
+            color: var(--bs-body-color);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 40%);
+        }
+
+        .reg-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            width: 100%;
+            max-width: 800px;
+            padding: 48px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .step {
+            width: 40px;
+            height: 40px;
+            background: #1e293b;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            z-index: 2;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .step.active {
+            background: var(--primary-emerald);
+            border-color: var(--primary-emerald);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .step-label {
+            position: absolute;
+            top: 45px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            color: #94a3b8;
+        }
+
+        .step.active .step-label {
+            color: var(--primary-emerald);
+            font-weight: 700;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            background: var(--input-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: #0f172a;
+            border-color: var(--primary-emerald);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--primary-emerald), #059669);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(16, 185, 129, 0.5);
+            color: white;
+        }
+
+        .btn-back {
+            background: transparent;
+            color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .file-upload-wrapper {
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .file-upload-wrapper:hover {
+            border-color: var(--primary-emerald);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .text-emerald {
+            color: var(--primary-emerald);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container d-flex justify-content-center">
+        <div class="reg-card">
+            <div class="text-center mb-5">
+                <a href="index.html" class="text-decoration-none d-inline-block mb-3">
+                    <span class="h4 fw-bold text-white"><i class="fa-solid fa-link text-success me-2"></i>
+                        Skill-Connect</span>
+                </a>
+                <h2 class="fw-800">Apply as a <span class="text-emerald">Master Artisan</span></h2>
+                <p class="text-secondary">Join 500+ professionals training the next generation of Nigerian talent.</p>
+            </div>
+
+            <!-- Step Indicators -->
+            <div class="step-indicator">
+                <div class="step active">1 <span class="step-label">Personal Info</span></div>
+                <div class="step">2 <span class="step-label">Craft Details</span></div>
+                <div class="step">3 <span class="step-label">Verification</span></div>
+                <div class="step">4 <span class="step-label">Review</span></div>
+            </div>
+
+            <form id="mentorForm">
+                <!-- Step 1: Personal Info -->
+                <div class="step-content" id="step1">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="e.g. Adebayo Yusuf" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="name@example.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone Number (WhatsApp)</label>
+                            <input type="tel" class="form-control" placeholder="+234..." required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Primary Language of Instruction</label>
+                            <select class="form-select">
+                                <option>English</option>
+                                <option>Yoruba</option>
+                                <option>Hausa</option>
+                                <option>Igbo</option>
+                                <option>Pidgin</option>
+                            </select>
+                        </div>
+                        <div class="col-12 mt-5 d-flex justify-content-end">
+                            <button type="button" class="btn btn-next" onclick="nextStep(2)">Continue to Craft Details
+                                <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Craft Details (Hidden by default) -->
+                <div class="step-content d-none" id="step2">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Main Craft Category</label>
+                            <select class="form-select">
+                                <option>Fashion & Textile</option>
+                                <option>Automotive Engineering</option>
+                                <option>Construction & Woodwork</option>
+                                <option>Renewable Energy</option>
+                                <option>Catering & Hospitality</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Years of Professional Experience</label>
+                            <input type="number" class="form-control" placeholder="e.g. 10">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Brief Professional Bio</label>
+                            <textarea class="form-control" rows="3"
+                                placeholder="Tell us about your journey and mastery..."></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Proposed Monthly Mentorship Fee (₦)</label>
+                            <input type="text" class="form-control" placeholder="e.g. 25,000">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Max. Number of Apprentices at a time</label>
+                            <input type="number" class="form-control" placeholder="e.g. 5">
+                        </div>
+                        <div class="col-12 mt-5 d-flex justify-content-between">
+                            <button type="button" class="btn btn-back" onclick="nextStep(1)">Back</button>
+                            <button type="button" class="btn btn-next" onclick="nextStep(3)">Verification Info <i
+                                    class="fa-solid fa-arrow-right ms-2"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Verification (Hidden by default) -->
+                <div class="step-content d-none" id="step3">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <label class="form-label">Shop/Workshop Address</label>
+                            <input type="text" class="form-control"
+                                placeholder="Complete physical address for verification">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">LGA</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">State</label>
+                            <select class="form-select">
+                                <option>Lagos</option>
+                                <option>Abuja (FCT)</option>
+                                <option>Rivers</option>
+                                <option>Kano</option>
+                                <!-- ... others ... -->
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Upload Proof of Work / Certificates</label>
+                            <div class="file-upload-wrapper">
+                                <i class="fa-solid fa-cloud-arrow-up fs-2 mb-3 text-secondary"></i>
+                                <p class="mb-0 text-secondary">Drag and drop images of your workshop or certificates</p>
+                                <p class="small text-muted">Max size: 5MB (JPG, PNG)</p>
+                                <input type="file" class="d-none" id="certFile">
+                            </div>
+                        </div>
+                        <div class="col-12 mt-5 d-flex justify-content-between">
+                            <button type="button" class="btn btn-back" onclick="nextStep(2)">Back</button>
+                            <button type="button" class="btn btn-next" onclick="submitApplication()">Submit Application
+                                <i class="fa-solid fa-check ms-2"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function nextStep(stepNumber) {
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(el => el.classList.add('d-none'));
+            // Show target step
+            document.getElementById('step' + stepNumber).classList.remove('d-none');
+
+            // Update indicators
+            const indicators = document.querySelectorAll('.step');
+            indicators.forEach((ind, index) => {
+                if (index < stepNumber) {
+                    ind.classList.add('active');
+                } else {
+                    ind.classList.remove('active');
+                }
+            });
+        }
+
+        function submitApplication() {
+            const btn = document.querySelector('.btn-next');
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin me-2"></i> Processing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                document.querySelector('.reg-card').innerHTML = `
+                    <div class="text-center py-5">
+                        <div class="mb-4">
+                            <i class="fa-solid fa-circle-check text-success" style="font-size: 5rem;"></i>
+                        </div>
+                        <h2 class="fw-800">Application Received!</h2>
+                        <p class="text-secondary px-lg-5">Thank you for applying, Master Artisan. Our verification team will review your workshop details and contact you within 48 hours to schedule a physical inspection.</p>
+                        <a href="mentor.html" class="btn btn-next mt-4">Return to Mentor List</a>
+                    </div>
+                `;
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>
